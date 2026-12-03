@@ -1,0 +1,3 @@
+# Instalado num virtualenv separado (/opt/dbt-venv) para não conflitar com as dependências do Airflow.
+dbt-core~=1.12.0
+dbt-duckdb~=1.11.0
