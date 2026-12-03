@@ -15,7 +15,7 @@ USER airflow
 COPY requirements-dbt.txt /tmp/requirements-dbt.txt
 RUN python -m venv /opt/dbt-venv \
     && /opt/dbt-venv/bin/pip install --no-cache-dir -r /tmp/requirements-dbt.txt \
-    && /opt/dbt-venv/bin/python -c "import duckdb; c = duckdb.connect(); [c.install_extension(e) for e in ('httpfs', 'parquet')]"
+    && /opt/dbt-venv/bin/python -c "import duckdb; c = duckdb.connect(); [c.install_extension(e) for e in ('httpfs', 'postgres')]"
 
 ENV DBT_BIN=/opt/dbt-venv/bin/dbt \
     DBT_DUCKDB_PATH=/opt/airflow/data/datalake.duckdb
