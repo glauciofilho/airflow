@@ -5,7 +5,7 @@ RUN pip install --no-cache-dir \
     "apache-airflow==$(python -c 'import airflow; print(airflow.__version__)')" \
     -r /tmp/requirements.txt
 
-# dbt em virtualenv próprio, chamado pela DAG dbt_medallion (repositório airflow-dags).
+# dbt em virtualenv próprio, chamado pela DAG uau_etl (repositório airflow-dags).
 USER root
 RUN mkdir -p /opt/dbt-venv /opt/airflow/data \
     && chown -R airflow:0 /opt/dbt-venv /opt/airflow/data
