@@ -6,3 +6,4 @@ pymssql
 pyarrow
 pandas
 apache-airflow-providers-postgres
+openpyxl
