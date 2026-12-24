@@ -17,7 +17,10 @@ RUN python -m venv /opt/dbt-venv \
     && /opt/dbt-venv/bin/pip install --no-cache-dir -r /tmp/requirements-dbt.txt \
     && /opt/dbt-venv/bin/python -c "import duckdb; c = duckdb.connect(); [c.install_extension(e) for e in ('httpfs', 'postgres')]"
 
+# DBT_VAGAS: quantos dbt rodam ao mesmo tempo. Define o tamanho do pool uau_dbt_paralelo (entrypoint.sh) e
+# a fração da memória que cada dbt pode usar (datalake_comum.py, no repositório airflow-dags).
 ENV DBT_BIN=/opt/dbt-venv/bin/dbt \
+    DBT_VAGAS=4 \
     DBT_DUCKDB_PATH=/opt/airflow/data/datalake.duckdb
 
 COPY --chown=airflow:0 --chmod=755 entrypoint.sh /entrypoint.sh
